@@ -132,7 +132,13 @@ export function App() {
             bottomHolePressurePsi={bottomHolePressure}
             productionRateStbDay={currentProductionRate}
             isValid={isValid}
-            onSliderChange={setBottomHolePressure}
+            onSliderChange={(nextPressure) => {
+              setBottomHolePressure(nextPressure);
+              const nextParameters = { ...parameters, bottomHolePressurePsi: nextPressure };
+              if (!hasValidationErrors(validateWellParameters(nextParameters))) {
+                setRecordedOperatingPoint(createCurrentOperatingPointRow(nextParameters));
+              }
+            }}
           />
         </div>
 
